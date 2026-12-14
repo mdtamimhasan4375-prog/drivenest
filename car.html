@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car details — DriveNest Car Rental</title><meta name="description" content="DriveNest car details, features and booking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<section><div class="wrap" id="carWrap"></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Keep looking</span><h2>You may also like</h2></div></div><div class="grid" id="similarGrid"></div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+const id=new URLSearchParams(location.search).get('id');const c=DN.car(id)||DN_CARS[0];
+document.title=c.name+' — DriveNest Car Rental';
+const search=DN.get('search',null);
+const pad=n=>String(n).padStart(2,'0');const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
+let p0=new Date();p0.setDate(p0.getDate()+1);p0.setHours(10);let r0=new Date(p0);r0.setDate(r0.getDate()+3);
+const fav=DN.favs().includes(c.id);
+document.getElementById('carWrap').innerHTML=`
+<div class="split" style="align-items:start">
+<div><img class="round" src="${c.img}" alt="${c.name}" style="min-height:300px">
+<div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:1rem">
+<img src="images/headlight.jpg" alt="Headlight detail" style="border-radius:14px;height:110px;width:100%;object-fit:cover">
+<img src="images/speedometer.jpg" alt="Instrument cluster" style="border-radius:14px;height:110px;width:100%;object-fit:cover">
+<img src="images/service.jpg" alt="DriveNest service centre" style="border-radius:14px;height:110px;width:100%;object-fit:cover"></div>
+<h2 style="margin-top:2rem">About this car</h2><p class="muted">${c.desc}</p>
+<h3>Features</h3><ul>${c.features.map(f=>'<li>'+f+'</li>').join('')}</ul>
+<h3>Good to know</h3><table><tr><th>Deposit (refundable)</th><td>${DN.money(c.deposit)}</td></tr>
+<tr><th>Included mileage</th><td>200 km/day, then $0.25/km</td></tr>
+<tr><th>Fuel policy</th><td>Same-to-same</td></tr>
+<tr><th>Cancellation</th><td>Free up to 24 hours before pickup</td></tr>
+<tr><th>Driver age</th><td>21+ with a valid licence held 1+ year</td></tr></table></div>
+<div class="panel" style="position:sticky;top:96px">
+<div style="display:flex;justify-content:space-between;align-items:start"><div><span class="badge" style="position:static">${c.cat}</span>
+<h1 style="margin:.5rem 0 .2rem;font-size:1.7rem">${c.name}</h1><div class="muted">★ ${c.rating} · ${c.trips.toLocaleString()} trips completed</div></div>
+<button class="fav ${fav?'on':''}" data-fav="${c.id}" style="position:static;border:1.5px solid var(--line)">${fav?'♥':'♡'}</button></div>
+<div class="specs" style="margin:1rem 0"><span>👥 ${c.seats} seats</span><span>🧳 ${c.bags} bags</span><span>⚙️ ${c.trans}</span><span>⛽ ${c.fuel}</span></div>
+<form id="bookForm">
+<div style="display:grid;gap:.9rem">
+<div><label>Pickup location</label><select id="bLoc">${DN_LOCATIONS.map(l=>`<option value="${l.id}" ${search&&search.loc===l.id?'selected':''}>${l.name}</option>`).join('')}</select></div>
+<div><label>Pickup date & time</label><input type="datetime-local" id="bPickup" value="${search?search.pickup:fmt(p0)}" required></div>
+<div><label>Return date & time</label><input type="datetime-local" id="bReturn" value="${search?search.ret:fmt(r0)}" required></div>
+</div>
+<div id="priceBox" style="margin:1.1rem 0"></div>
+<button class="btn" style="width:100%" type="submit">Continue to booking →</button>
+<p class="muted" style="font-size:.85rem;text-align:center">Free cancellation · No payment taken yet</p></form></div></div>`;
+function calc(){const p=document.getElementById('bPickup').value,r=document.getElementById('bReturn').value;
+ const days=DN.daysBetween(p,r);const sub=c.price*days;const tax=sub*0.05;
+ document.getElementById('priceBox').innerHTML=`
+ <div class="summary-row"><span>${DN.money(c.price)} × ${days} day${days>1?'s':''}</span><span>${DN.money(sub)}</span></div>
+ <div class="summary-row"><span>Taxes & fees (5%)</span><span>${DN.money(tax)}</span></div>
+ <div class="summary-row total"><span>Total</span><span>${DN.money(sub+tax)}</span></div>
+ <div class="muted" style="font-size:.85rem">+ ${DN.money(c.deposit)} refundable deposit held at pickup</div>`;
+ return days;}
+calc();['bPickup','bReturn'].forEach(i=>document.getElementById(i).addEventListener('input',calc));
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();
+ const p=document.getElementById('bPickup').value,r=document.getElementById('bReturn').value;
+ if(new Date(r)<=new Date(p)){DN.toast('Return must be after pickup.',true);return}
+ if(new Date(p)<new Date(Date.now()-3600000)){DN.toast('Pickup time is in the past — please choose a future time.',true);return}
+ DN.set('draft',{carId:c.id,loc:document.getElementById('bLoc').value,pickup:p,ret:r});
+ location.href='booking.html';};
+dnBindFavs();
+document.getElementById('similarGrid').innerHTML=DN_CARS.filter(x=>x.id!==c.id&&(x.cat===c.cat||x.price<c.price+30)).slice(0,4).map(dnCarCard).join('');
+dnBindFavs(document.getElementById('similarGrid'));
+</script></body></html>

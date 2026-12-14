@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us — DriveNest Car Rental</title><meta name="description" content="Contact DriveNest — branches, hotline and message form.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">Talk to us</span><h1>Contact DriveNest</h1><p>Hotline +880 1700-100200 (24/7) · hello@drivenest.example · Head office: House 42, Gulshan Avenue, Dhaka.</p></div></div>
+<section><div class="wrap split" style="align-items:start">
+<form class="panel" id="contactForm"><h2 style="margin-top:0">Send a message</h2>
+<div class="formgrid">
+<div><label>Your name</label><input name="name" required placeholder="Full name"></div>
+<div><label>Email</label><input name="email" type="email" required placeholder="you@example.com"></div>
+<div class="full"><label>Topic</label><select name="topic"><option>Booking question</option><option>Change or cancel</option><option>Wedding / event car</option><option>Corporate rental</option><option>Feedback</option></select></div>
+<div class="full"><label>Message</label><textarea name="msg" rows="5" required placeholder="How can we help?"></textarea></div>
+</div><button class="btn" style="margin-top:1.1rem" type="submit">Send message</button></form>
+<div><img class="round" src="images/headlight.jpg" alt="Car headlight detail" style="min-height:240px">
+<div class="panel" style="margin-top:1.2rem"><h3 style="margin-top:0">Branch hours</h3>
+<p class="muted">Dhaka Airport branch is open 24 hours. City branches open 7:00 AM – 11:00 PM daily, including weekends and holidays.</p>
+<a class="btn ghost" href="locations.html">All locations & phone numbers</a></div></div>
+</div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();const f=e.target;
+ const msgs=DN.get('messages',[]);msgs.push({name:f.name.value,email:f.email.value,topic:f.topic.value,msg:f.msg.value,at:new Date().toISOString()});
+ DN.set('messages',msgs);f.reset();DN.toast('Message sent — we reply within one working day.');};
+</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — DriveNest Car Rental</title><meta name="description" content="Sign in to your DriveNest account to manage bookings.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<section><div class="wrap authwrap"><div class="panel"><h1 style="margin-top:0">Welcome back</h1>
+<p class="muted">Sign in to manage bookings, favourites and loyalty points.</p>
+<form id="loginForm"><div style="display:grid;gap:1rem">
+<div><label>Email</label><input name="email" type="email" required placeholder="you@example.com"></div>
+<div><label>Password</label><input name="password" type="password" required placeholder="Your password"></div>
+</div><button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Sign in</button></form>
+<p class="muted" style="text-align:center"><a href="forgot.html" style="color:var(--brand);font-weight:700">Forgot password?</a> · New to DriveNest? <a href="signup.html" style="color:var(--brand);font-weight:700">Create an account</a></p>
+</div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();const f=e.target;
+ const email=f.email.value.trim().toLowerCase();const user=DN.users().find(u=>u.email===email);
+ if(!user){DN.toast('No account found for that email — create one first.',true);return}
+ const h=await DN.hash(f.password.value,user.salt);
+ if(h!==user.hash){DN.toast('Incorrect password. Please try again.',true);return}
+ DN.set('session',email);DN.toast('Welcome back, '+user.name.split(' ')[0]+'!');
+ const next=new URLSearchParams(location.search).get('next');
+ setTimeout(()=>location.href=next||'dashboard.html',600);};
+</script></body></html>

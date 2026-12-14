@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our fleet — DriveNest Car Rental</title><meta name="description" content="Browse DriveNest rental cars — filter by category, transmission, fuel, seats and price.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">The fleet</span><h1>Find your car</h1><p id="fleetSub">Every rental includes VAT, basic insurance, 200 km/day and free cancellation up to 24 hours before pickup.</p></div></div>
+<section><div class="wrap">
+<div class="chips" id="catChips"></div>
+<div class="filters">
+<div><label>Search</label><input id="q" type="search" placeholder="Search cars, e.g. convertible"></div>
+<div><label>Transmission</label><select id="trans"><option value="">Any</option><option>Automatic</option><option>Manual</option></select></div>
+<div><label>Fuel</label><select id="fuel"><option value="">Any</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+<div><label>Min. seats</label><select id="seats"><option value="0">Any</option><option>2</option><option>4</option><option>5</option><option>7</option></select></div>
+<div><label>Sort by</label><select id="sort"><option value="pop">Most rented</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Highest rated</option></select></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.6rem">
+<b id="count"></b><label style="margin:0">Max price/day: <span id="priceLabel">$350</span> <input id="maxPrice" type="range" min="30" max="350" value="350" step="5" style="width:180px;vertical-align:middle"></label></div>
+<div class="grid" id="fleetGrid"></div><div class="empty" id="empty" hidden><h3>No cars match those filters</h3><p>Try widening the price range or clearing a filter.</p><button class="btn ghost" id="resetBtn">Reset all filters</button></div>
+</div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+const params=new URLSearchParams(location.search);let activeCat=params.get('cat')||'All';
+const search=DN.get('search',null);
+if(search&&search.loc){const l=DN.loc(search.loc);if(l)document.getElementById('fleetSub').textContent=`Showing cars available at ${l.name} · pickup ${new Date(search.pickup).toLocaleString()} · return ${new Date(search.ret).toLocaleString()}. Free cancellation up to 24 hours before pickup.`}
+const cats=['All',...new Set(DN_CARS.map(c=>c.cat))];const chips=document.getElementById('catChips');
+const els={q:q,trans:trans,fuel:fuel,seats:seats,sort:sort,maxPrice:maxPrice};
+function render(){chips.innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+ chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render()});
+ document.getElementById('priceLabel').textContent='$'+els.maxPrice.value;
+ let list=DN_CARS.filter(c=>(activeCat==='All'||c.cat===activeCat)
+  &&(!els.trans.value||c.trans===els.trans.value)&&(!els.fuel.value||c.fuel===els.fuel.value)
+  &&c.seats>=+els.seats.value&&c.price<=+els.maxPrice.value
+  &&(c.name+' '+c.cat+' '+c.fuel).toLowerCase().includes(els.q.value.toLowerCase()));
+ const s=els.sort.value;list.sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:s==='rate'?b.rating-a.rating:b.trips-a.trips);
+ document.getElementById('count').textContent=list.length+' car'+(list.length===1?'':'s')+' available';
+ document.getElementById('fleetGrid').innerHTML=list.map(dnCarCard).join('');
+ document.getElementById('empty').hidden=list.length>0;dnBindFavs();}
+Object.values(els).forEach(el=>el.addEventListener('input',render));
+document.getElementById('resetBtn').onclick=()=>{activeCat='All';els.q.value='';els.trans.value='';els.fuel.value='';els.seats.value='0';els.maxPrice.value=350;render()};
+render();
+</script></body></html>

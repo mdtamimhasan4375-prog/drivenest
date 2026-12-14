@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My dashboard — DriveNest Car Rental</title><meta name="description" content="Manage DriveNest bookings, favourites and profile.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">My DriveNest</span><h1 id="dashTitle">Dashboard</h1><p>Your bookings, favourite cars and loyalty points in one place.</p></div></div>
+<section><div class="wrap" id="dashWrap"></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+const user=DN.currentUser();const wrap=document.getElementById('dashWrap');
+if(!user){wrap.innerHTML='<div class="empty"><h3>Sign in to see your dashboard</h3><p>Bookings and favourites are saved to your account.</p><a class="btn" href="login.html?next=dashboard.html">Sign in</a> <a class="btn ghost" href="signup.html">Create account</a></div>'}
+else{
+document.getElementById('dashTitle').textContent='Hello, '+user.name.split(' ')[0]+' 👋';
+function renderDash(){
+ const mine=DN.bookings().filter(b=>b.email===user.email);
+ const active=mine.filter(b=>b.status==='Confirmed');
+ const points=Math.round(mine.filter(b=>b.status!=='Cancelled').reduce((s,b)=>s+b.total,0));
+ const favCars=DN_CARS.filter(c=>DN.favs().includes(c.id));
+ wrap.innerHTML=`
+ <div class="dashgrid">
+ <div class="panel"><span class="muted">Upcoming trips</span><b>${active.length}</b><a href="fleet.html" style="color:var(--brand);font-weight:700">Book another →</a></div>
+ <div class="panel"><span class="muted">Loyalty points</span><b>${points.toLocaleString()}</b><span class="muted">${points>=500?'Gold member — free upgrades when available':'Earn 1 point per $1 rented'}</span></div>
+ <div class="panel"><span class="muted">Favourite cars</span><b>${favCars.length}</b><span class="muted">Tap ♥ on any car to save it</span></div>
+ <div class="panel"><span class="muted">Member since</span><b style="font-size:1.2rem">${new Date(user.joined).toLocaleDateString()}</b><button class="btn small ghost" id="logoutBtn">Sign out</button></div></div>
+ <h2>My bookings</h2>
+ ${mine.length?`<div style="overflow-x:auto"><table><tr><th>Reference</th><th>Car</th><th>Pickup</th><th>Return</th><th>Total</th><th>Status</th><th></th></tr>
+ ${mine.map(b=>`<tr><td><b>${b.ref}</b></td><td>${DN.esc(b.carName)}</td>
+ <td>${(DN.loc(b.loc)||{}).city||''}<br><span class="muted">${new Date(b.pickup).toLocaleString()}</span></td>
+ <td>${new Date(b.ret).toLocaleString()}</td><td><b>${DN.money(b.total)}</b></td>
+ <td><span class="tag ${b.status==='Cancelled'?'off':''}">${b.status}</span></td>
+ <td>${b.status==='Confirmed'?`<button class="btn small ghost" data-cancel="${b.ref}">Cancel</button>`:''}</td></tr>`).join('')}</table></div>`
+ :'<div class="empty"><h3>No bookings yet</h3><p>Your confirmed rentals will appear here.</p><a class="btn" href="fleet.html">Browse the fleet</a></div>'}
+ <h2 style="margin-top:2.4rem">Favourite cars</h2>
+ ${favCars.length?`<div class="grid">${favCars.map(dnCarCard).join('')}</div>`:'<p class="muted">No favourites yet — tap the heart on any car in the fleet.</p>'}
+ <h2 style="margin-top:2.4rem">Profile</h2>
+ <form class="panel" id="profileForm" style="max-width:560px"><div class="formgrid">
+ <div><label>Full name</label><input name="name" required value="${DN.esc(user.name)}"></div>
+ <div><label>Phone</label><input name="phone" required value="${DN.esc(user.phone||'')}"></div>
+ <div class="full"><label>Email</label><input value="${DN.esc(user.email)}" disabled></div></div>
+ <button class="btn" style="margin-top:1.1rem" type="submit">Save profile</button></form>`;
+ dnBindFavs();
+ document.getElementById('logoutBtn').onclick=()=>{DN.set('session',null);DN.toast('Signed out. Drive safe!');setTimeout(()=>location.href='index.html',600)};
+ document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{
+   if(!confirm('Cancel booking '+b.dataset.cancel+'? Cancellation is free up to 24 hours before pickup.'))return;
+   const all=DN.bookings();const bk=all.find(x=>x.ref===b.dataset.cancel);if(bk)bk.status='Cancelled';
+   DN.set('bookings',all);DN.toast('Booking '+b.dataset.cancel+' cancelled. Refund (if paid) in 3–5 days.');renderDash();});
+ document.getElementById('profileForm').onsubmit=e=>{e.preventDefault();const f=e.target;
+   const users=DN.users();const me=users.find(u=>u.email===user.email);
+   me.name=f.name.value.trim();me.phone=f.phone.value.trim();user.name=me.name;user.phone=me.phone;
+   DN.set('users',users);DN.toast('Profile saved.');renderDash();};
+}
+renderDash();}
+</script></body></html>

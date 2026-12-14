@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete your booking — DriveNest Car Rental</title><meta name="description" content="Complete your DriveNest rental booking with extras and promo codes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">Checkout</span><h1>Complete your booking</h1><p>Review your trip, add extras, and confirm. Pay at pickup or now — free cancellation up to 24 hours before.</p></div></div>
+<section><div class="wrap" id="bookingWrap"></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+const draft=DN.get('draft',null);
+const wrap=document.getElementById('bookingWrap');
+if(!draft||!DN.car(draft.carId)){wrap.innerHTML='<div class="empty"><h3>No car selected yet</h3><p>Pick a car from the fleet and your booking will appear here.</p><a class="btn" href="fleet.html">Browse the fleet</a></div>'}
+else{
+const c=DN.car(draft.carId),l=DN.loc(draft.loc),user=DN.currentUser();
+const days=DN.daysBetween(draft.pickup,draft.ret);
+wrap.innerHTML=`<div class="split" style="align-items:start;grid-template-columns:1.2fr .8fr">
+<form class="panel" id="checkoutForm"><h2 style="margin-top:0">Driver details</h2>
+<div class="formgrid">
+<div><label>Full name</label><input name="name" required value="${user?DN.esc(user.name):''}" placeholder="e.g. Farhana Rahman"></div>
+<div><label>Email</label><input name="email" type="email" required value="${user?DN.esc(user.email):''}" placeholder="you@example.com"></div>
+<div><label>Phone</label><input name="phone" required placeholder="+880 1XXX-XXXXXX"></div>
+<div><label>Driving licence no.</label><input name="licence" required placeholder="e.g. DK-1234567"></div>
+<div class="full"><label>Notes for the branch (optional)</label><textarea name="notes" rows="2" placeholder="Flight number, child seat position, anything else…"></textarea></div>
+</div>
+<h2>Extras</h2><div id="extrasBox">${DN_EXTRAS.map(x=>`
+<label style="display:flex;gap:.8rem;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer">
+<input type="checkbox" class="extra" value="${x.id}" style="width:auto;margin-top:.25rem">
+<span style="flex:1"><b>${x.name}</b><br><span class="muted" style="font-weight:400">${x.desc}</span></span><b>${DN.money(x.price)}/${x.per}</b></label>`).join('')}</div>
+<h2>Promo code</h2><div style="display:flex;gap:.6rem"><input id="promo" placeholder="Try WELCOME10"><button type="button" class="btn ghost" id="promoBtn">Apply</button></div>
+<p class="muted" id="promoMsg" style="font-size:.9rem"></p>
+<h2>Payment</h2>
+<label style="display:block;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600"><input type="radio" name="pay" value="Pay at pickup" checked style="width:auto"> Pay at pickup (card or cash)</label>
+<label style="display:block;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;margin-top:.4rem"><input type="radio" name="pay" value="Pay now by card" style="width:auto"> Pay now by card</label>
+<label style="display:flex;gap:.6rem;margin-top:1.2rem;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600"><input type="checkbox" id="agree" style="width:auto"> I agree to the rental terms and confirm I am 21+ with a valid licence.</label>
+<button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Confirm booking</button></form>
+<aside class="panel" style="position:sticky;top:96px"><img src="${c.img}" alt="${c.name}" style="border-radius:14px;height:170px;width:100%;object-fit:cover">
+<h3 style="margin:.9rem 0 .2rem">${c.name}</h3><div class="muted">${c.cat} · ${c.seats} seats · ${c.trans} · ${c.fuel}</div>
+<table style="margin-top:1rem"><tr><th>Pickup</th><td>${l?l.name:''}<br><span class="muted">${new Date(draft.pickup).toLocaleString()}</span></td></tr>
+<tr><th>Return</th><td>${new Date(draft.ret).toLocaleString()}<br><span class="muted">${days} day${days>1?'s':''}</span></td></tr></table>
+<div id="summary" style="margin-top:1rem"></div></aside></div>`;
+let discount=0;
+function totals(){const extras=[...document.querySelectorAll('.extra:checked')].map(el=>DN_EXTRAS.find(x=>x.id===el.value));
+ const base=c.price*days, exTotal=extras.reduce((s,x)=>s+x.price*days,0);
+ const disc=(base+exTotal)*discount/100, tax=(base+exTotal-disc)*0.05;
+ return {extras,base,exTotal,disc,tax,total:base+exTotal-disc+tax};}
+function renderSummary(){const t=totals();
+ document.getElementById('summary').innerHTML=`
+ <div class="summary-row"><span>${DN.money(c.price)} × ${days} days</span><span>${DN.money(t.base)}</span></div>
+ ${t.extras.map(x=>`<div class="summary-row"><span>${x.name}</span><span>${DN.money(x.price*days)}</span></div>`).join('')}
+ ${t.disc?`<div class="summary-row"><span>Promo discount (${discount}%)</span><span>−${DN.money(t.disc)}</span></div>`:''}
+ <div class="summary-row"><span>Taxes & fees (5%)</span><span>${DN.money(t.tax)}</span></div>
+ <div class="summary-row total"><span>Total due</span><span>${DN.money(t.total)}</span></div>
+ <div class="muted" style="font-size:.85rem">+ ${DN.money(c.deposit)} refundable deposit at pickup · free cancellation</div>`;}
+renderSummary();
+document.querySelectorAll('.extra').forEach(el=>el.onchange=renderSummary);
+document.getElementById('promoBtn').onclick=()=>{const code=document.getElementById('promo').value.trim().toUpperCase();
+ if(DN_PROMOS[code]){discount=DN_PROMOS[code];document.getElementById('promoMsg').textContent='✓ '+code+' applied — '+discount+'% off.';DN.toast('Promo applied: '+discount+'% off!')}
+ else{discount=0;document.getElementById('promoMsg').textContent='That code is not valid. Try WELCOME10.';DN.toast('Invalid promo code.',true)}
+ renderSummary();};
+document.getElementById('checkoutForm').onsubmit=e=>{e.preventDefault();const f=e.target;
+ if(!document.getElementById('agree').checked){DN.toast('Please agree to the rental terms to continue.',true);return}
+ if(f.phone.value.replace(/\D/g,'').length<10){DN.toast('Please enter a valid phone number.',true);return}
+ const t=totals();const ref='DN-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const booking={ref,carId:c.id,carName:c.name,img:c.img,loc:draft.loc,pickup:draft.pickup,ret:draft.ret,days,
+  name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),extras:t.extras.map(x=>x.name),
+  total:Math.round(t.total*100)/100,deposit:c.deposit,pay:f.pay.value,status:'Confirmed',created:new Date().toISOString()};
+ const all=DN.bookings();all.unshift(booking);DN.set('bookings',all);DN.set('draft',null);
+ wrap.innerHTML=`<div class="panel" style="text-align:center;max-width:640px;margin:0 auto">
+ <div style="font-size:3rem">🎉</div><h2>Booking confirmed!</h2>
+ <p>Reference <b>${ref}</b> — a confirmation has been sent to <b>${DN.esc(booking.email)}</b>.</p>
+ <img src="${c.img}" alt="${c.name}" style="border-radius:16px;height:220px;width:100%;object-fit:cover;margin:1rem 0">
+ <table><tr><th>Car</th><td>${c.name}</td></tr><tr><th>Pickup</th><td>${l?l.name:''} · ${new Date(draft.pickup).toLocaleString()}</td></tr>
+ <tr><th>Return</th><td>${new Date(draft.ret).toLocaleString()}</td></tr>
+ <tr><th>Total</th><td><b>${DN.money(booking.total)}</b> (${booking.pay.toLowerCase()}) + ${DN.money(c.deposit)} refundable deposit</td></tr></table>
+ <div style="display:flex;gap:.7rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap">
+ <a class="btn" href="dashboard.html">View in my dashboard</a><a class="btn ghost" href="fleet.html">Rent another car</a></div></div>`;
+ DN.toast('Booking '+ref+' confirmed. See you at pickup!');window.scrollTo({top:0,behavior:'smooth'});};}
+</script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deals & offers — DriveNest Car Rental</title><meta name="description" content="DriveNest promo codes, weekly rates and seasonal offers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">Save on your next drive</span><h1>Deals & promo codes</h1><p>Apply a code at checkout — discounts stack with our already-transparent prices.</p></div></div>
+<section><div class="wrap"><div class="feat">
+<div class="card"><div class="ic">🎁</div><h3>WELCOME10</h3><p class="muted">10% off your first rental, any car, any branch.</p><button class="btn small copyBtn" data-code="WELCOME10">Copy code</button></div>
+<div class="card"><div class="ic">🌅</div><h3>WEEKEND15</h3><p class="muted">15% off rentals starting Friday–Saturday, 2+ days.</p><button class="btn small copyBtn" data-code="WEEKEND15">Copy code</button></div>
+<div class="card"><div class="ic">🌙</div><h3>EID20</h3><p class="muted">20% off holiday rentals booked 14+ days ahead.</p><button class="btn small copyBtn" data-code="EID20">Copy code</button></div>
+<div class="card"><div class="ic">📅</div><h3>Weekly rate</h3><p class="muted">Rent 7+ days and the daily rate drops automatically, with unlimited kilometres.</p><a class="btn small" href="fleet.html">Browse cars</a></div>
+</div>
+<div class="split" style="margin-top:3rem"><img class="round" src="images/convertible-white.jpg" alt="Convertible on a coastal road">
+<div><span class="eyebrow">Weddings & shoots</span><h2 style="font-size:2rem;margin:.4rem 0">Make an entrance.</h2>
+<p class="muted">Classic roadsters, V10 spyders and chauffeur-driven luxury coupés, delivered detailed with ribbons on request. Tell us the date and we handle the rest.</p>
+<a class="btn" href="contact.html">Plan my event car</a></div></div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.querySelectorAll('.copyBtn').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.code)}catch(e){}
+ DN.toast('Code '+b.dataset.code+' copied — paste it at checkout.');});
+</script></body></html>

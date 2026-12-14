@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent a car, hit the road — DriveNest Car Rental</title><meta name="description" content="DriveNest car rental across Bangladesh — sedans, SUVs, convertibles and 4x4s with transparent pricing and free cancellation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<section class="hero" style="padding:0"><img class="bg" src="images/hero.jpg" alt="DriveNest rental car at night">
+<div class="wrap"><span class="eyebrow">Bangladesh's friendly car rental</span>
+<h1>Your road trip starts with the <em>right car.</em></h1>
+<p>From a hybrid sedan for the Dhaka–Chattogram highway to a 4×4 for Sajek's clouds — pick up in 8 cities, cancel free up to 24 hours before, and drive with 24/7 roadside assistance.</p>
+<form class="searchcard" id="searchForm"><div class="searchgrid">
+<div><label for="pickupLoc">Pickup location</label><select id="pickupLoc" required></select></div>
+<div><label for="pickupDate">Pickup date & time</label><input type="datetime-local" id="pickupDate" required></div>
+<div><label for="returnDate">Return date & time</label><input type="datetime-local" id="returnDate" required></div>
+<button class="btn" type="submit">Search cars →</button></div>
+<div style="margin-top:.7rem;font-size:.88rem" class="muted">✓ Free cancellation &nbsp;·&nbsp; ✓ No hidden fees &nbsp;·&nbsp; ✓ Unlimited km on weekly rentals</div></form>
+<div class="stats"><div><b>48,000+</b><span>happy renters</span></div><div><b>320+</b><span>cars in the fleet</span></div><div><b>8</b><span>pickup cities</span></div><div><b>4.9 ★</b><span>average rating</span></div></div>
+</div></section>
+
+<section><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Browse by style</span><h2>What kind of drive is it?</h2></div><a class="btn ghost" href="fleet.html">See the full fleet</a></div>
+<div class="chips" id="catChips"></div><div class="grid" id="featuredGrid"></div></div></section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap split">
+<img class="round" src="images/pickup-adventure.jpg" alt="DriveNest 4x4 pickup in the mountains">
+<div><span class="eyebrow">Adventure series</span><h2 style="font-size:2rem;margin:.4rem 0">Sajek, Bandarban, Tanguar Haor — go further.</h2>
+<p class="muted">Our Adventure fleet comes with all-terrain tyres, recovery kits and optional rooftop tents. Every 4×4 rental includes a free route briefing from drivers who know the hills.</p>
+<ul><li>Low-range 4×4 with differential lock</li><li>500 km/day included on Adventure models</li><li>Free rooftop tent on rentals of 3+ days</li></ul>
+<a class="btn" href="fleet.html?cat=Adventure">Explore Adventure cars</a></div></div></section>
+
+<section><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Why DriveNest</span><h2>Rental without the fine-print games</h2></div></div>
+<div class="feat">
+<div class="card"><div class="ic">💸</div><h3>Transparent pricing</h3><p class="muted">The price you see includes VAT, basic insurance and 200 km/day. Deposits are refunded within 24 hours of return.</p></div>
+<div class="card"><div class="ic">🛡️</div><h3>Full-cover option</h3><p class="muted">Add zero-excess cover for $14/day and drive worry-free — collision, theft and glass included.</p></div>
+<div class="card"><div class="ic">🛠️</div><h3>24/7 roadside help</h3><p class="muted">Flat tyre at midnight on the Marine Drive? One call and our nearest team is on the way.</p></div>
+<div class="card"><div class="ic">🧼</div><h3>Clean-car promise</h3><p class="muted">Every car is detailed and sanitised between rentals. Not spotless? Your first day is free.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap split">
+<div><span class="eyebrow">Electric, easy</span><h2 style="font-size:2rem;margin:.4rem 0">Go electric for less than a rickshaw fare per km.</h2>
+<p class="muted">Our MetroVolt hatch covers 380 km per charge, and charging is free at every DriveNest branch. Quiet, quick and kind to your wallet.</p>
+<a class="btn" href="fleet.html?cat=Electric">See electric cars</a></div>
+<img class="round" src="images/ev-charge.jpg" alt="Electric car charging"></div></section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Renters say</span><h2>48,000 trips and counting</h2></div></div>
+<div class="grid" id="reviewGrid"></div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+const locSel=document.getElementById('pickupLoc');
+locSel.innerHTML=DN_LOCATIONS.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+const pad=n=>String(n).padStart(2,'0');const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
+const now=new Date();now.setDate(now.getDate()+1);now.setHours(10);
+const ret=new Date(now);ret.setDate(ret.getDate()+3);
+document.getElementById('pickupDate').value=fmt(now);document.getElementById('returnDate').value=fmt(ret);
+document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();
+ const p=document.getElementById('pickupDate').value,r=document.getElementById('returnDate').value;
+ if(new Date(r)<=new Date(p)){DN.toast('Return must be after pickup — please adjust your dates.',true);return}
+ DN.set('search',{loc:locSel.value,pickup:p,ret:r});
+ location.href='fleet.html?loc='+locSel.value;};
+const cats=['All',...new Set(DN_CARS.map(c=>c.cat))];
+const chips=document.getElementById('catChips');let activeCat='All';
+function renderFeatured(){chips.innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+ chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFeatured()});
+ const list=DN_CARS.filter(c=>activeCat==='All'||c.cat===activeCat).slice(0,8);
+ document.getElementById('featuredGrid').innerHTML=list.map(dnCarCard).join('');dnBindFavs();}
+renderFeatured();
+document.getElementById('reviewGrid').innerHTML=DN_REVIEWS.slice(0,3).map(r=>`<div class="card review"><div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>“${r.text}”</p><b>${r.name}</b><div class="muted">${r.city} · rented the ${r.car}</div></div>`).join('');
+</script></body></html>

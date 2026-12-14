@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account — DriveNest Car Rental</title><meta name="description" content="Create a DriveNest account for faster checkout and loyalty points.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>📞 24/7 roadside assistance: <b>+880 1700-100200</b></span><span>Use code <b>WELCOME10</b> for 10% off your first rental</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html">Drive<span>Nest</span><small>CAR RENTAL</small></a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html">Home</a><a href="fleet.html">Fleet</a><a href="locations.html">Locations</a><a href="deals.html">Deals</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authBox"></span></div></header>
+
+<section><div class="wrap authwrap"><div class="panel"><h1 style="margin-top:0">Create your account</h1>
+<p class="muted">Faster checkout, booking history and 1 loyalty point per $1 rented.</p>
+<form id="signupForm"><div style="display:grid;gap:1rem">
+<div><label>Full name</label><input name="name" required placeholder="e.g. Farhana Rahman"></div>
+<div><label>Email</label><input name="email" type="email" required placeholder="you@example.com"></div>
+<div><label>Phone</label><input name="phone" required placeholder="+880 1XXX-XXXXXX"></div>
+<div><label>Password</label><input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></div>
+<div><label>Confirm password</label><input name="confirm" type="password" required placeholder="Repeat your password"></div>
+</div><button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Create account</button></form>
+<p class="muted" style="text-align:center">Already have an account? <a href="login.html" style="color:var(--brand);font-weight:700">Sign in</a></p>
+</div></div></section>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><a class="logo" href="index.html" style="color:#fff">Drive<span>Nest</span></a><p>Quality rental cars across Bangladesh since 2016 — transparent prices, free cancellation and 24/7 roadside assistance on every trip.</p>
+<form id="newsletterForm" style="display:flex;gap:.5rem"><input type="email" name="email" placeholder="Email for road-trip deals" aria-label="Email" style="background:#0e2140;border-color:#1c3153;color:#fff"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Rent</h4><a href="fleet.html">Browse the fleet</a><a href="locations.html">Pickup locations</a><a href="deals.html">Deals & promo codes</a><a href="dashboard.html">Manage my booking</a></div>
+<div><h4>Company</h4><a href="about.html">About DriveNest</a><a href="contact.html">Contact us</a><a href="faq.html">Help & FAQ</a><a href="signup.html">Create an account</a></div>
+<div><h4>Popular pickups</h4><a href="locations.html">Dhaka Airport</a><a href="locations.html">Gulshan, Dhaka</a><a href="locations.html">Cox's Bazar</a><a href="locations.html">Sylhet</a></div></div>
+<div class="footbot"><span>© 2026 DriveNest Ltd. All prices include VAT and basic insurance.</span><span>Hotline +880 1700-100200 · hello@drivenest.example</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById('signupForm').onsubmit=async e=>{e.preventDefault();const f=e.target;
+ const email=f.email.value.trim().toLowerCase();
+ if(f.password.value!==f.confirm.value){DN.toast('Passwords do not match.',true);return}
+ if(f.phone.value.replace(/\D/g,'').length<10){DN.toast('Please enter a valid phone number.',true);return}
+ const users=DN.users();
+ if(users.some(u=>u.email===email)){DN.toast('An account with that email already exists — sign in instead.',true);return}
+ const salt=Math.random().toString(36).slice(2,12);
+ const hash=await DN.hash(f.password.value,salt);
+ users.push({name:f.name.value.trim(),email,phone:f.phone.value.trim(),salt,hash,joined:new Date().toISOString()});
+ DN.set('users',users);DN.set('session',email);
+ DN.toast('Account created — welcome to DriveNest!');setTimeout(()=>location.href='dashboard.html',700);};
+</script></body></html>
